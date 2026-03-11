@@ -17,7 +17,7 @@ class CharacterPattern {
 
 public class OOPSBannerApp {
 
-    public static void main(String[] args)  {
+    public static void main(String[] args) {
 
         CharacterPattern O = new CharacterPattern('O', new String[]{
             "  ***  ",
