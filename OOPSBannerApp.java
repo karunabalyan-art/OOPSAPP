@@ -1,31 +1,25 @@
-import java.util.HashMap;
-import java.util.Map;
+class CharacterPattern {
+
+    private char character;
+    private String[] pattern;
+
+    // Constructor
+    public CharacterPattern(char character, String[] pattern) {
+        this.character = character;
+        this.pattern = pattern;
+    }
+
+    // Getter
+    public String[] getPattern() {
+        return pattern;
+    }
+}
 
 public class OOPSBannerApp {
 
-    // Rendering function
-    public static void renderWord(String word, Map<Character, String[]> patternMap) {
-
-        for (int row = 0; row < 7; row++) {
-
-            for (char ch : word.toCharArray()) {
-
-                String[] pattern = patternMap.get(ch);
-
-                if (pattern != null) {
-                    System.out.print(pattern[row] + "   ");
-                }
-            }
-
-            System.out.println();
-        }
-    }
-
     public static void main(String[] args) {
 
-        Map<Character, String[]> patternMap = new HashMap<>();
-
-        patternMap.put('O', new String[]{
+        CharacterPattern O = new CharacterPattern('O', new String[]{
             "  ***  ",
             " **  ** ",
             "**    **",
@@ -35,7 +29,7 @@ public class OOPSBannerApp {
             "  ***  "
         });
 
-        patternMap.put('P', new String[]{
+        CharacterPattern P = new CharacterPattern('P', new String[]{
             " ****  ",
             "**   **",
             "**   **",
@@ -45,7 +39,7 @@ public class OOPSBannerApp {
             "**     "
         });
 
-        patternMap.put('S', new String[]{
+        CharacterPattern S = new CharacterPattern('S', new String[]{
             " **** ",
             "**    ",
             "**    ",
@@ -55,7 +49,18 @@ public class OOPSBannerApp {
             " **** "
         });
 
-        // Render any word
-        renderWord("OOPS", patternMap);
+        String[] banner = new String[7];
+
+        String[] Opat = O.getPattern();
+        String[] Ppat = P.getPattern();
+        String[] Spat = S.getPattern();
+
+        for (int i = 0; i < 7; i++) {
+            banner[i] = String.join("   ", Opat[i], Opat[i], Ppat[i], Spat[i]);
+        }
+
+        for (String line : banner) {
+            System.out.println(line);
+        }
     }
 }
